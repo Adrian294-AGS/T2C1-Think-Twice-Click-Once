@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T2C1 - Think Twice Click Once</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #0038A8;
+    --red: #CE1126;
+    --gold: #FCD116;
+    --white: #f8f5ef;
+    --dark: #0d0d0d;
+    --mid: #1a1a2e;
+    --accent: #00e5ff;
+    --green: #00c896;
+    --orange: #ff6b35;
+    --spacing-xs: clamp(0.5rem, 2vw, 1rem);
+    --spacing-sm: clamp(1rem, 3vw, 1.5rem);
+    --spacing-md: clamp(1.5rem, 5vw, 3rem);
+    --spacing-lg: clamp(2rem, 8vw, 5rem);
+    --font-sm: clamp(0.875rem, 0.8rem + 0.4vw, 1rem);
+    --font-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+    --font-lg: clamp(1.25rem, 1rem + 1vw, 1.5rem);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { 
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: var(--font-base);
+    line-height: clamp(1.5, 0.3 + 5vw, 1.8);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--blue);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: clamp(12px, 2vw, 14px) 5vw;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 1.6rem);
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.7rem, 1.5vw, 0.75rem);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    transition: color .2s;
+    padding: 8px 0;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* hamburger */
+  .hamburger { 
+    display: none; 
+    flex-direction: column; 
+    gap: 6px; 
+    cursor: pointer;
+    padding: 12px;
+    min-width: 44px;
+    min-height: 44px;
+    z-index: 101;
+  }
+  .hamburger span { 
+    width: 24px; height: 2px; background: var(--white); 
+    transition: .3s; display: block; 
+  }
+  .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: clamp(100px, 15vw, 120px) 5vw 60px;
+    position: relative;
+    background: radial-gradient(ellipse at 70% 50%, #0038a820 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, #ce112620 0%, transparent 50%),
+                var(--dark);
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr;
+    gap: var(--spacing-md); align-items: center; width: 100%;
+  }
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.65rem, 2vw, 0.7rem);
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    line-height: .92;
+    letter-spacing: 2px;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    margin-top: 24px;
+    font-size: var(--font-base);
+    line-height: 1.7;
+    color: #c0bdb5;
+    max-width: 100%;
+  }
+  .hero-cta {
+    display: inline-block;
+    margin-top: 36px;
+    padding: clamp(12px, 3vw, 14px) clamp(24px, 5vw, 36px);
+    background: var(--blue);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.75rem, 2vw, 0.8rem);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--blue);
+    transition: background .2s, color .2s;
+    min-height: 44px;
+  }
+  .hero-cta:hover { background: transparent; color: var(--blue); }
+
+  /* flag stripe accent */
+  .flag-stripe {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: clamp(4px, 1vw, 6px);
+    background: linear-gradient(to bottom, var(--blue) 33%, var(--red) 67%);
+  }
+
+  /* hero visual */
+  .hero-visual {
+    position: relative; display: flex; justify-content: center; align-items: center;
+  }
+  .hero-ring {
+    width: clamp(240px, 60vw, 380px); height: clamp(240px, 60vw, 380px);
+    border-radius: 50%;
+    border: 2px solid rgba(0,229,255,.2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: spin 20s linear infinite;
+  }
+  .hero-ring::before {
+    content: '';
+    position: absolute; inset: clamp(12px, 3vw, 20px);
+    border-radius: 50%;
+    border: 2px dashed rgba(0,229,255,.15);
+  }
+  .hero-icon {
+    font-size: clamp(2.5rem, 10vw, 6rem);
+    animation: spin 20s linear infinite reverse;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-icon img {
+    max-width: 100%; max-height: 100%; object-fit: contain;
+  }
+  .orbit-dot {
+    position: absolute;
+    width: clamp(8px, 2vw, 12px); height: clamp(8px, 2vw, 12px);
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .orbit-dot:nth-child(1) { top: -6px; left: 50%; transform: translateX(-50%); }
+  .orbit-dot:nth-child(2) { bottom: -6px; left: 50%; transform: translateX(-50%); }
+  .orbit-dot:nth-child(3) { left: -6px; top: 50%; transform: translateY(-50%); background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+  .orbit-dot:nth-child(4) { right: -6px; top: 50%; transform: translateY(-50%); background: var(--red); box-shadow: 0 0 12px var(--red); }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* floating bubbles bg */
+  .bubbles-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.08);
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.06), transparent);
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: .4; }
+    100% { transform: translateY(-110vh) scale(.6); opacity: 0; }
+  }
+
+  /* ── SECTION TEMPLATE ── */
+  section { padding: clamp(60px, 10vw, 100px) 5vw; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.6rem, 1.5vw, 0.65rem);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+    margin: 20px 0 50px;
+  }
+
+  /* ── RULES ── */
+  #rules { background: var(--mid); }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: clamp(16px, 3vw, 24px);
+    margin-top: 50px;
+  }
+  .rule-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-left: 4px solid var(--blue);
+    padding: clamp(20px, 4vw, 28px);
+    border-radius: 4px;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    cursor: default;
+  }
+  .rule-card:hover {
+    transform: translateY(-6px);
+    border-left-color: var(--accent);
+    box-shadow: 0 12px 40px rgba(0,229,255,.1);
+  }
+  .rule-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    line-height: 1;
+    color: rgba(0,229,255,.15);
+    margin-bottom: 8px;
+  }
+  .rule-title {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+  .rule-desc { font-size: var(--font-sm); color: #a0a0a8; line-height: 1.65; }
+
+  /* ── INFOGRAPHICS ── */
+  #infographics { background: var(--dark); }
+  .infographics-intro {
+    font-size: var(--font-base); color: #a0a0a8; max-width: 100%; line-height: 1.7; margin-bottom: 50px;
+  }
+
+  /* tab nav */
+  .tab-nav {
+    display: flex; gap: 4px; flex-wrap: wrap;
+    border-bottom: 2px solid rgba(255,255,255,.08);
+    margin-bottom: 48px;
+  }
+  .tab-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.65rem, 2vw, 0.72rem);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: clamp(10px, 2vw, 12px) clamp(16px, 3vw, 24px);
+    background: transparent;
+    color: #777;
+    border: none;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color .2s, border-color .2s;
+    min-height: 44px;
+  }
+  .tab-btn.active { color: var(--white); border-bottom-color: var(--accent); }
+  .tab-btn:hover { color: var(--white); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* infographic card layout */
+  .info-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    align-items: start;
+  }
+
+  /* uploaded image display */
+  .info-image-wrap {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,.1);
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    position: relative;
+    width: 100%;
+  }
+  .info-image-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+  .info-image-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,.7);
+    padding: 10px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.6rem, 1.5vw, 0.65rem);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* info content */
+  .info-content h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .info-content p {
+    font-size: var(--font-base);
+    color: #b0aeb8;
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 6px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.2rem);
+    color: var(--accent);
+  }
+  .stat-lbl { font-size: clamp(0.7rem, 1.5vw, 0.75rem); color: #888; margin-top: 4px; }
+
+  /* warning tags */
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.6rem, 1.5vw, 0.65rem);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    color: #ccc;
+  }
+  .tag.red { border-color: var(--red); color: var(--red); background: rgba(206,17,38,.1); }
+  .tag.blue { border-color: var(--blue); color: #6fa3ff; background: rgba(0,56,168,.1); }
+  .tag.gold { border-color: var(--gold); color: var(--gold); background: rgba(252,209,22,.1); }
+  .tag.green { border-color: var(--green); color: var(--green); background: rgba(0,200,150,.1); }
+
+  /* alert blocks */
+  .alert-block {
+    border-left: 3px solid var(--orange);
+    padding: 14px 20px;
+    background: rgba(255,107,53,.07);
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 16px;
+    font-size: var(--font-sm);
+    color: #d0cdc8;
+    line-height: 1.6;
+  }
+  .alert-block strong { color: var(--orange); font-weight: 700; }
+
+  /* checklist */
+  .checklist { list-style: none; margin-bottom: 24px; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: var(--font-sm); color: #b8b5bf;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    line-height: 1.6;
+  }
+  .checklist li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .checklist li.bad::before { content: '✗'; color: var(--red); }
+
+  /* ── TIPS ── */
+  #tips { background: var(--mid); }
+  .tips-masonry {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-sm);
+    margin-top: 50px;
+  }
+  .tip-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 6px;
+    padding: clamp(16px, 3vw, 24px);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .tip-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.3);
+  }
+  .tip-title {
+    font-weight: 700;
+    font-size: clamp(0.95rem, 2vw, 1rem);
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+  .tip-text { font-size: var(--font-sm); color: #9a97a4; line-height: 1.65; }
+  .tip-badge {
+    display: inline-block;
+    margin-top: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.55rem, 1.5vw, 0.6rem);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060606;
+    padding: clamp(24px, 5vw, 40px) 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-top: 2px solid rgba(255,255,255,.06);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 1.4rem);
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+  .footer-text { font-size: clamp(0.75rem, 1.5vw, 0.8rem); color: #555; }
+
+  /* ── RESPONSIVE BREAKPOINTS ── */
+  @media (min-width: 768px) {
+    .info-layout {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-lg);
+    }
+    .stat-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-lg);
+    }
+    .hero-visual { display: flex; }
+    
+    .nav-links { display: flex; }
+    .hamburger { display: none; }
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { 
+      display: none; 
+      flex-direction: column; 
+      position: fixed; 
+      top: 72px; left: 0; right: 0; 
+      background: var(--dark); 
+      padding: var(--spacing-sm); 
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      transform: translateY(-150%);
+      transition: transform 0.3s ease;
+      align-items: center;
+      gap: 16px;
+      z-index: 99;
+    }
+    .nav-links.open { 
+      display: flex; 
+      transform: translateY(0);
+    }
+    .nav-links a {
+      font-size: var(--font-lg);
+      padding: 12px 0;
+      width: 100%;
+      text-align: center;
+    }
+    .hamburger { display: flex; }
+  }
+
+  @media (max-width: 480px) {
+    .orbit-dot { display: none; }
+    .hero-ring::before { display: none; }
+    .tips-masonry { grid-template-columns: 1fr; }
+    .rules-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (min-width: 1600px) {
+    body { font-size: 1.125rem; }
+    .hero-title { font-size: clamp(4rem, 6vw, 7rem); }
+    section { padding: clamp(80px, 10vw, 120px) 10vw; }
+    .rules-grid, .tips-masonry, .info-content {
+      max-width: 1400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── ACCESSIBILITY & PREFERENCES ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .bubble, .hero-ring, .orbit-dot { display: none; }
+  }
+
+  @media print {
+    nav, .bubbles-bg, .hero-visual, .tab-nav, footer { display: none !important; }
+    body { background: white; color: black; font-size: 12pt; }
+    section { padding: 20px; page-break-inside: avoid; }
+    .rule-card, .tip-card {
+      break-inside: avoid;
+      border: 1px solid #ccc;
+      background: white;
+      color: black;
+    }
+  }
+
+  /* iOS input zoom fix */
+  @media (max-width: 1024px) {
+    input, select, textarea { font-size: 16px !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">T2C1 - Think Twice Click Once</div>
+  <ul class="nav-links" id="navLinks" role="menubar">
+    <li role="none"><a href="#hero" role="menuitem">Home</a></li>
+    <li role="none"><a href="#rules" role="menuitem">Rules</a></li>
+    <li role="none"><a href="#infographics" role="menuitem">Infographics</a></li>
+    <li role="none"><a href="#tips" role="menuitem">Tips</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Toggle navigation" aria-expanded="false" role="button" tabindex="0">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- BUBBLES BG -->
+<div class="bubbles-bg" id="bubblesContainer" aria-hidden="true"></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="flag-stripe"></div>
+  <div class="hero-grid">
+    <div>
+      <p class="hero-tag">// BSIT 2A · University of La Salette · Santiago City, Isabela</p>
+      <h1 class="hero-title">BE A<br><span>RESPONSIBLE</span><br>DIGITAL CITIZEN</h1>
+      <p class="hero-sub">The internet is a powerful tool for community and solidarity. Learn how to navigate social media wisely, protect yourself and others, and spread positivity online.</p>
+      <a href="#rules" class="hero-cta">Explore the Guide →</a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-ring">
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+        <div class="hero-icon">
+          <img src="67535025_2383251898625794_1961697016476073984_n.png" alt="CIT LOGO">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <p class="section-label reveal">// Section 01</p>
+  <h2 class="section-title reveal">Rules for Responsible<br>Social Media Use</h2>
+  <div class="divider reveal"></div>
+  <div class="rules-grid">
+    <div class="rule-card reveal">
+      <div class="rule-num">01</div>
+      <div class="rule-title">Treat Others with Respect (Respeto)</div>
+      <p class="rule-desc">Every person online deserves dignity. Avoid insults, hate speech, and discriminatory language. Remember: there's a real human being behind every screen. Practice malasakit — genuine care for others.</p>
+    </div>
+    <div class="rule-card reveal">
+      <div class="rule-num">02</div>
+      <div class="rule-title">Verify Before You Share</div>
+      <p class="rule-desc">Check the source before sharing any post or news. Fake information spreads faster than truth. Use fact-checking websites and always question sensational headlines that trigger strong emotions.</p>
+    </div>
+    <div class="rule-card reveal">
+      <div class="rule-num">03</div>
+      <div class="rule-title">Protect Your Privacy</div>
+      <p class="rule-desc">Never share your full name, home address, school ID, or passwords publicly. Regularly review your privacy settings on all platforms and be mindful of what personal information is visible to strangers.</p>
+    </div>
+    <div class="rule-card reveal">
+      <div class="rule-num">04</div>
+      <div class="rule-title">Report and Block Harmful Content</div>
+      <p class="rule-desc">Don't engage with or amplify harmful content. Use platform reporting tools for cyberbullying, harassment, and misinformation. Blocking is not weakness — it's self-protection and community care.</p>
+    </div>
+    <div class="rule-card reveal">
+      <div class="rule-num">05</div>
+      <div class="rule-title">Think Before You Post</div>
+      <p class="rule-desc">Ask yourself: Is it True? Is it Helpful? Is it Inspiring? Is it Necessary? Is it Kind? (THINK). Once posted, content can spread beyond your control. Your digital footprint lasts forever.</p>
+    </div>
+    <div class="rule-card reveal">
+      <div class="rule-num">06</div>
+      <div class="rule-title">Respect Intellectual Property</div>
+      <p class="rule-desc">Credit creators, don't plagiarize, and respect copyright laws. In the Philippines, the Cybercrime Prevention Act of 2012 (RA 10175) protects rights online. Ask permission before using others' work.</p>
+    </div>
+    <div class="rule-card reveal">
+      <div class="rule-num">07</div>
+      <div class="rule-title">Manage Your Screen Time</div>
+      <p class="rule-desc">Balance online life with offline responsibilities: school, family, and health. Set limits on social media usage and take regular breaks. A healthy digital life supports your overall well-being.</p>
+    </div>
+    <div class="rule-card reveal">
+      <div class="rule-num">08</div>
+      <div class="rule-title">Use Your Voice for Good</div>
+      <p class="rule-desc">Social media can be a force for good — like the spirit of bayanihan shown in our community. Use your platform to advocate for truth, support others, and spread helpful and constructive information.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INFOGRAPHICS -->
+<section id="infographics">
+  <p class="section-label reveal">// Section 02</p>
+  <h2 class="section-title reveal">Online Issues:<br>Infographics</h2>
+  <div class="divider reveal"></div>
+  <p class="infographics-intro reveal">Understanding cyberbullying, fake news, and digital privacy empowers you to stay safe and be a positive force in the online community.</p>
+
+  <!-- Tab Nav -->
+  <div class="tab-nav reveal" role="tablist" aria-label="Infographic topics">
+    <button class="tab-btn active" onclick="switchTab(0)" role="tab" aria-selected="true" aria-controls="tab-0" id="tab-btn-0">Cyberbullying</button>
+    <button class="tab-btn" onclick="switchTab(1)" role="tab" aria-selected="false" aria-controls="tab-1" id="tab-btn-1" tabindex="-1">Fake News</button>
+    <button class="tab-btn" onclick="switchTab(2)" role="tab" aria-selected="false" aria-controls="tab-2" id="tab-btn-2" tabindex="-1">Privacy</button>
+    <button class="tab-btn" onclick="switchTab(3)" role="tab" aria-selected="false" aria-controls="tab-3" id="tab-btn-3" tabindex="-1">Budget & Needs</button>
+  </div>
+
+  <!-- TAB 0: Cyberbullying -->
+  <div class="tab-panel active" id="tab-0" role="tabpanel" aria-labelledby="tab-btn-0">
+    <div class="info-layout">
+      <div class="info-image-wrap">
+        <img src="digital advocacy bayanihan.jpg" alt="Digital Advocacy Bayanihan — Community Unity Online">
+        <div class="info-image-label">Digital Advocacy · Bayanihan Spirit Online</div>
+      </div>
+      <div class="info-content">
+        <h3>CYBERBULLYING</h3>
+        <p>Cyberbullying is the use of digital technology to harass, threaten, or humiliate others. It can happen on social media, messaging apps, online games, and more. It leaves real emotional scars and must be taken seriously.</p>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-val">59%</div>
+            <div class="stat-lbl">Filipino teens have experienced online harassment</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">#1</div>
+            <div class="stat-lbl">PH ranks among highest social media use per day</div>
+          </div>
+        </div>
+        <div class="alert-block"><strong>WARNING:</strong> Cyberbullying is illegal in the Philippines under RA 10627 (Anti-Bullying Act) and RA 10175 (Cybercrime Prevention Act). Perpetrators can face school sanctions and criminal charges.</div>
+        <div class="tag-list">
+          <span class="tag red">Harassment</span>
+          <span class="tag red">Doxxing</span>
+          <span class="tag red">Shaming</span>
+          <span class="tag red">Exclusion</span>
+          <span class="tag blue">Report It</span>
+          <span class="tag green">Talk to Adults</span>
+          <span class="tag green">Block & Document</span>
+        </div>
+        <ul class="checklist" style="margin-top:20px;">
+          <li>Never respond to bullies — it often escalates the situation</li>
+          <li>Save screenshots as evidence before reporting or blocking</li>
+          <li>Tell a trusted adult — a parent, teacher, or counselor</li>
+          <li>Support victims by speaking up, not staying silent</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1: Fake News -->
+  <div class="tab-panel" id="tab-1" role="tabpanel" aria-labelledby="tab-btn-1" aria-hidden="true">
+    <div class="info-layout">
+      <div class="info-image-wrap">
+        <img src="digital advocacy bayanihan.jpg" alt="Community-driven fact checking">
+        <div class="info-image-label">Community Truth · Bayanihan for Verified Info</div>
+      </div>
+      <div class="info-content">
+        <h3>FAKE NEWS &<br>MISINFORMATION</h3>
+        <p>Fake news is deliberately false information designed to deceive. Misinformation may be unintentionally false. Both cause real harm — from public health crises to election interference and community panic.</p>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-val">70%</div>
+            <div class="stat-lbl">of Filipinos find it hard to identify fake news</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">6x</div>
+            <div class="stat-lbl">faster spread than true stories on social media</div>
+          </div>
+        </div>
+        <div class="alert-block"><strong>HOW TO SPOT IT:</strong> Watch for clickbait headlines, missing author credits, extreme emotional language, no reliable sources, and images taken out of context. Always cross-reference with trusted news outlets.</div>
+        <p><strong style="color:var(--white)">Philippine Fact-Checkers:</strong></p>
+        <div class="tag-list" style="margin-bottom:20px;">
+          <span class="tag blue">Vera Files</span>
+          <span class="tag blue">Rappler Fact Check</span>
+          <span class="tag blue">ABS-CBN News</span>
+          <span class="tag gold">Google Fact Check</span>
+        </div>
+        <ul class="checklist">
+          <li class="bad">Sharing without reading the full article first</li>
+          <li class="bad">Trusting headlines alone as the full story</li>
+          <li class="bad">Sharing from websites you've never heard of</li>
+          <li>Check the publication date — old news resurfaces often</li>
+          <li>Read beyond the headline before sharing anything</li>
+          <li>Verify images using Google Reverse Image Search</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: Privacy -->
+  <div class="tab-panel" id="tab-2" role="tabpanel" aria-labelledby="tab-btn-2" aria-hidden="true">
+    <div class="info-layout">
+      <div class="info-image-wrap">
+        <img src="digital advocacy bayanihan.jpg" alt="Digital Privacy Awareness">
+        <div class="info-image-label">Protect Your Digital Identity Online</div>
+      </div>
+      <div class="info-content">
+        <h3>DIGITAL PRIVACY &<br>DATA PROTECTION</h3>
+        <p>Your personal data is valuable. Companies, advertisers, and even criminals want to collect it. The Philippines' Data Privacy Act of 2012 (RA 10173) gives you rights over your personal information.</p>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-val">82%</div>
+            <div class="stat-lbl">of users never read privacy policies</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">↑3x</div>
+            <div class="stat-lbl">Rise in data breaches affecting PH users since 2020</div>
+          </div>
+        </div>
+        <div class="alert-block"><strong>NEVER share publicly:</strong> Home address, phone number, school ID, government ID numbers, bank details, passwords, daily routine, or real-time location data.</div>
+        <ul class="checklist">
+          <li>Use strong, unique passwords for every account (use a password manager)</li>
+          <li>Enable two-factor authentication (2FA) on all accounts</li>
+          <li>Review and limit app permissions — especially location and camera access</li>
+          <li>Set social media profiles to "Friends Only" or private</li>
+          <li class="bad">Using the same password across multiple platforms</li>
+          <li class="bad">Connecting to public Wi-Fi without a VPN</li>
+          <li class="bad">Clicking unknown links sent via DM or SMS</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: Budget -->
+  <div class="tab-panel" id="tab-3" role="tabpanel" aria-labelledby="tab-btn-3" aria-hidden="true">
+    <div class="info-layout">
+      <div class="info-image-wrap">
+        <img src="discrete nath budget organizer.png" alt="Budget Organizer — Needs vs Wants">
+        <div class="info-image-label">Budget Organizer · Needs vs Wants · BSIT 2A</div>
+      </div>
+      <div class="info-content">
+        <h3>NEEDS vs. WANTS:<br>BUDGET WISELY</h3>
+        <p>Understanding the difference between needs and wants is a critical life skill — especially in the digital age where social media constantly tempts us with things to buy. Smart budgeting starts with priorities.</p>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-val">NEEDS</div>
+            <div class="stat-lbl">Cannot be delayed — food, transport, school supplies</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">WANTS</div>
+            <div class="stat-lbl">Can be postponed — games, snacks, trends</div>
+          </div>
+        </div>
+        <div class="alert-block"><strong>DIGITAL TRAP:</strong> Social media advertising is designed to turn your wants into impulse purchases. Always pause 24 hours before buying non-essential items you saw advertised online.</div>
+        <ul class="checklist">
+          <li>List your needs first — cover those before spending on wants</li>
+          <li>Save at least 10–20% of your allowance or income</li>
+          <li>Unfollow accounts that trigger unnecessary spending urges</li>
+          <li>Use budgeting apps to track where your money goes</li>
+          <li class="bad">Spending on wants before all needs are covered</li>
+          <li class="bad">Impulse-buying because of FOMO or social media trends</li>
+        </ul>
+        <div class="tag-list">
+          <span class="tag green">Prioritize Needs</span>
+          <span class="tag blue">Save Consistently</span>
+          <span class="tag gold">Spend Mindfully</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <p class="section-label reveal">// Section 03</p>
+  <h2 class="section-title reveal">Tips for Proper<br>Online Behavior</h2>
+  <div class="divider reveal"></div>
+  <div class="tips-masonry">
+    <div class="tip-card reveal">
+      <div class="tip-title">Think THINK Before You Post</div>
+      <p class="tip-text">Ask yourself: Is it True? Is it Helpful? Is it Inspiring? Is it Necessary? Is it Kind? If any answer is "no," reconsider posting it.</p>
+      <span class="tip-badge" style="background:rgba(0,229,255,.1);color:var(--accent);border:1px solid var(--accent)">Self-Awareness</span>
+    </div>
+    <div class="tip-card reveal">
+      <div class="tip-title">Ask Permission Before Tagging</div>
+      <p class="tip-text">Always ask before tagging someone in photos or posts. Not everyone wants their online presence managed by others. Respect their boundaries and privacy.</p>
+      <span class="tip-badge" style="background:rgba(0,56,168,.1);color:#6fa3ff;border:1px solid #6fa3ff">Respect</span>
+    </div>
+    <div class="tip-card reveal">
+      <div class="tip-title">Use Constructive Language</div>
+      <p class="tip-text">Disagree without being disagreeable. Express opinions respectfully. Avoid ALL CAPS (it reads as shouting), excessive punctuation, and sarcasm that can be misread online.</p>
+      <span class="tip-badge" style="background:rgba(0,200,150,.1);color:var(--green);border:1px solid var(--green)">Communication</span>
+    </div>
+    <div class="tip-card reveal">
+      <div class="tip-title">Don't Feed the Trolls</div>
+      <p class="tip-text">Trolls thrive on reactions. Don't engage — block, report, and move on. Engaging with bad-faith actors only amplifies their reach and wastes your energy.</p>
+      <span class="tip-badge" style="background:rgba(206,17,38,.1);color:var(--red);border:1px solid var(--red)">Protection</span>
+    </div>
+    <div class="tip-card reveal">
+      <div class="tip-title">Curate a Positive Feed</div>
+      <p class="tip-text">Follow accounts that educate, inspire, and uplift. Unfollow or mute content that consistently makes you feel negative, anxious, or inadequate. You control your digital environment.</p>
+      <span class="tip-badge" style="background:rgba(252,209,22,.1);color:var(--gold);border:1px solid var(--gold)">Well-being</span>
+    </div>
+    <div class="tip-card reveal">
+      <div class="tip-title">Practice Digital Bayanihan</div>
+      <p class="tip-text">Share accurate information, support community causes, amplify marginalized voices, and use your online presence to contribute to your community's growth — just like the bayanihan spirit.</p>
+      <span class="tip-badge" style="background:rgba(0,229,255,.1);color:var(--accent);border:1px solid var(--accent)">Community</span>
+    </div>
+    <div class="tip-card reveal">
+      <div class="tip-title">Manage Notifications Wisely</div>
+      <p class="tip-text">Turn off non-essential notifications during study hours, family time, and before sleep. Constant pings disrupt focus and mental rest. Take control of your attention.</p>
+      <span class="tip-badge" style="background:rgba(0,200,150,.1);color:var(--green);border:1px solid var(--green)">Focus</span>
+    </div>
+    <div class="tip-card reveal">
+      <div class="tip-title">Know Philippine Digital Laws</div>
+      <p class="tip-text">Familiarize yourself with RA 10175 (Cybercrime Prevention Act), RA 10173 (Data Privacy Act), and RA 10627 (Anti-Bullying Act). Ignorance of the law excuses no one.</p>
+      <span class="tip-badge" style="background:rgba(0,56,168,.1);color:#6fa3ff;border:1px solid #6fa3ff">Legal Literacy</span>
+    </div>
+    <div class="tip-card reveal">
+      <div class="tip-title">Disconnect to Reconnect</div>
+      <p class="tip-text">Schedule regular screen-free time. Studies show that reducing social media use improves sleep, mood, and real-world relationships. Quality offline time fuels better online interactions.</p>
+      <span class="tip-badge" style="background:rgba(252,209,22,.1);color:var(--gold);border:1px solid var(--gold)">Balance</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">T2C1 - Think Twice Click Once</div>
+  <div class="footer-text">BSIT 2A · University of La Salette · Santiago City, Isabela · 2026</div>
+</footer>
+
+<script>
+  // ── Bubbles (reduced for performance)
+  (function() {
+    const c = document.getElementById('bubblesContainer');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+    
+    for (let i = 0; i < 12; i++) {
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      const size = 40 + Math.random() * 120;
+      b.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random()*100}%;
+        bottom:-${size}px;
+        animation-duration:${8+Math.random()*14}s;
+        animation-delay:${Math.random()*12}s;
+      `;
+      c.appendChild(b);
+    }
+  })();
+
+  // ── Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Tabs with accessibility
+  function switchTab(idx) {
+    const panels = document.querySelectorAll('.tab-panel');
+    const buttons = document.querySelectorAll('.tab-btn');
+    
+    panels.forEach((p, i) => {
+      const isActive = i === idx;
+      p.classList.toggle('active', isActive);
+      p.setAttribute('aria-hidden', !isActive);
+    });
+    
+    buttons.forEach((b, i) => {
+      const isActive = i === idx;
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-selected', isActive);
+      b.setAttribute('tabindex', isActive ? '0' : '-1');
+    });
+    
+    // Focus management for keyboard users
+    if (document.activeElement.classList.contains('tab-btn')) {
+      buttons[idx]?.focus();
+    }
+  }
+
+  // Keyboard navigation for tabs
+  document.querySelectorAll('.tab-btn').forEach((btn, index, arr) => {
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        switchTab((index + 1) % arr.length);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        switchTab((index - 1 + arr.length) % arr.length);
+      }
+    });
+  });
+
+  // ── Nav hamburger with accessibility
+  function toggleNav() {
+    const nav = document.getElementById('navLinks');
+    const hamburger = document.getElementById('hamburger');
+    const isOpen = nav.classList.toggle('open');
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    
+    // Focus management
+    if (isOpen) {
+      const firstLink = nav.querySelector('a');
+      firstLink?.focus();
+    }
+  }
+
+  // Close mobile menu when clicking a link
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      const nav = document.getElementById('navLinks');
+      const hamburger = document.getElementById('hamburger');
+      if (window.innerWidth <= 900 && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  // Hamburger keyboard support
+  document.getElementById('hamburger').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleNav();
+    }
+  });
+
+  // Handle resize for menu state
+  let lastWidth = window.innerWidth;
+  window.addEventListener('resize', () => {
+    const currentWidth = window.innerWidth;
+    if (currentWidth > 900 && lastWidth <= 900) {
+      // Desktop view: ensure menu is visible
+      document.getElementById('navLinks').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('active');
+      document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
+    }
+    lastWidth = currentWidth;
+  });
+</script>
+</body>
+</html>
